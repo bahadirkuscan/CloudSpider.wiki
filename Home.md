@@ -49,8 +49,8 @@ The project is engineered as a multi-tier data pipeline:
 
 * **Milestone 1: Foundation & Selection (Weeks 1-2):** Domain research, target CSP selection, local environment setup, and reviewing academic papers and prior art.
 * **Milestone 2: Core Components & MVP Generation (Weeks 3-9):** Writing API integration scripts, extracting metadata, building the basic logic core, writing the Neo4j integration layer, and running the MVP against an initially vulnerable lab.
-* **Milestone 3: Deep Dive (Weeks 10-12):** Upgrading the Logic Core for complex privileges, refining graph queries for multi-step escalation paths, expanding the Terraform lab, and developing CLI formatting for actionable output.
-* **Milestone 4: Validation & Finalization (Weeks 13-16):** Evaluating tool accuracy against highly restrictive boundary policies, gathering final metrics, drafting the final technical document, and cleaning up the Git repository.
+* **Milestone 3: Deep Dive (Weeks 10-13):** Upgrading the Logic Core for complex privileges, refining graph queries for multi-step escalation paths, expanding the Terraform lab, and developing CLI formatting for actionable output.
+* **Milestone 4: Validation & Finalization (Weeks 14-16):** Evaluating tool accuracy against highly restrictive boundary policies, gathering final metrics, drafting the final technical document, and cleaning up the Git repository.
 
 ## Contingency Planning
 
