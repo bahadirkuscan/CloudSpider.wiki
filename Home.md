@@ -2,16 +2,6 @@
 
 CloudSpider is a security analysis framework designed to map and identify complex, multi-step attack paths within hyperscale cloud environments. Unlike traditional scanners that identify isolated misconfigurations, CloudSpider models the entire cloud infrastructure as a directed graph to uncover transitive trust vulnerabilities. By programmatically evaluating Identity and Access Management (IAM) policies, cross-account trusts, and service-linked roles, the system identifies how a low-privileged entry point can be chained into a full administrative compromise.
 
-## 📚 Wiki Directory
-
-Navigate through the project documentation here:
-
-* **🏠 Home** (You are here)
-* **📖 Literature & Tool Research:** Documentation on academic papers regarding attack paths and analysis of baseline tools like PMapper. *(Coming Soon)*
-* **⚙️ Architecture & Logic Core:** Deep dives into the custom-built engine parsing JSON policy documents and simulating provider evaluation algorithms. *(Coming Soon)*
-* **🕸️ Graph Construction & Queries:** Neo4j database schemas, nodes, edges, and the Cypher queries used for pathfinding. *(Coming Soon)*
-* **🧪 Vulnerable Lab Setup:** Guides for deploying the Terraform-based "Broken-by-Design" environment for testing. *(Coming Soon)*
-* **📊 Evaluation & Metrics:** End-to-end MVP demonstrations and accuracy evaluations against complex policy sets. *(Coming Soon)*
 
 ---
 
@@ -26,6 +16,11 @@ In modern enterprise cloud architectures, security is no longer defined by a net
 CloudSpider focuses on addressing two specific technical gaps:
 * **Cross-Account Transition:** Automating the discovery of "transitive" jumps between different AWS Organizations or Azure Tenants.
 * **Condition-Aware Paths:** Treating IAM Condition blocks (e.g., SourceIP or Request Tag) as "weighted edges," identifying paths that are only vulnerable under specific architectural circumstances.
+
+
+## Literature & Tool Research
+
+- [Paper Review: Detecting Multi‐Step IAM Attacks in AWS Environments via Model Checking](https://github.com/bahadirkuscan/CloudSpider/wiki/Paper-Review:-Detecting-Multi%E2%80%90Step-IAM-Attacks-in-AWS-Environments-via-Model-Checking)
 
 ## System Architecture
 
