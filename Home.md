@@ -18,9 +18,10 @@ CloudSpider focuses on addressing two specific technical gaps:
 * **Condition-Aware Paths:** Treating IAM Condition blocks (e.g., SourceIP or Request Tag) as "weighted edges," identifying paths that are only vulnerable under specific architectural circumstances.
 
 
-## Literature & Tool Research
+## Literature & Product Research
 
 - [Paper Review: Detecting Multi‐Step IAM Attacks in AWS Environments via Model Checking](https://github.com/bahadirkuscan/CloudSpider/wiki/Paper-Review:-Detecting-Multi%E2%80%90Step-IAM-Attacks-in-AWS-Environments-via-Model-Checking)
+- [Product Review: PMapper (Principal Mapper)](https://github.com/bahadirkuscan/CloudSpider/wiki/Product-Review:-PMapper-(Principal-Mapper))
 
 ## System Architecture
 
