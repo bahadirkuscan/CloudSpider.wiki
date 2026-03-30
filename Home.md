@@ -22,6 +22,7 @@ CloudSpider focuses on addressing two specific technical gaps:
 
 - [Paper Review: Detecting Multi‐Step IAM Attacks in AWS Environments via Model Checking](https://github.com/bahadirkuscan/CloudSpider/wiki/Paper-Review:-Detecting-Multi%E2%80%90Step-IAM-Attacks-in-AWS-Environments-via-Model-Checking)
 - [Product Review: PMapper (Principal Mapper)](https://github.com/bahadirkuscan/CloudSpider/wiki/Product-Review:-PMapper-(Principal-Mapper))
+- [Product Review: Pacu](https://github.com/bahadirkuscan/CloudSpider/wiki/Product-Review:-Pacu)
 
 ## System Architecture
 
