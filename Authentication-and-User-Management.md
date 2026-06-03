@@ -92,6 +92,8 @@ CloudSpider enforces three distinct user roles with progressively restricted per
 | Delete users | ✅ | ❌ | ❌ |
 | Change user roles | ✅ | ❌ | ❌ |
 | Change own password (Admin Panel) | ✅ | ❌ | ❌ |
+| Change own password (⚙️ button) | ✅ | ✅ | ✅ |
+| Reset user passwords | ✅ | ❌ | ❌ |
 
 
 ### Role Enforcement
@@ -254,6 +256,21 @@ Body: { "current_password": "old_pw", "new_password": "new_pw" }
 - The password hash is updated in-place using bcrypt
 
 
+### 5.5 Reset User Password
+
+
+```
+PUT /api/admin/users/<username>/password
+Body: { "new_password": "new_pw" }
+```
+
+
+- Admin can reset any non-admin user's password **without knowing the current password**
+- The admin's own password cannot be reset through this endpoint (they must use section 5.4 which requires current password verification)
+- New password must be at least 4 characters
+- A 🔑 button is available next to each user in the Admin Panel user list
+
+
 ---
 
 
@@ -362,3 +379,38 @@ The SQLite database uses:
 - **WAL journal mode** — enables concurrent reads during writes
 - **Foreign keys enabled** — ensures referential integrity (e.g., cascading snapshot deletion when a user is deleted)
 - **NOCASE collation** on usernames — prevents `admin` / `Admin` / `ADMIN` duplicates
+
+
+---
+
+
+## 8. Self-Service Password Change
+
+
+All authenticated users (regardless of role) can change their own password via the ⚙️ button in the header, next to the Logout button.
+
+
+```
+PUT /api/auth/password
+Body: { "current_password": "old_pw", "new_password": "new_pw" }
+```
+
+
+### Flow
+
+
+1. User clicks the ⚙️ button in the header bar
+2. A modal opens with three fields: Current Password, New Password, Confirm New Password
+3. The frontend validates that the new passwords match before submitting
+4. The backend verifies the current password using bcrypt
+5. If correct, the password hash is updated in-place
+6. The modal closes and a success toast is shown
+
+
+### Security Notes
+
+
+- The current password is **always required** for self-service changes (unlike admin resets)
+- The new password must be at least 4 characters
+- This endpoint is available to **all roles**: `admin`, `full`, and `readonly`
+- Admin users can also change their password from the Admin Panel (section 5.4), which provides an equivalent flow

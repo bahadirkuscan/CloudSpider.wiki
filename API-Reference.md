@@ -129,6 +129,50 @@ Return the current user's identity and role.
 ---
 
 
+### PUT /api/auth/password 🔒
+
+
+Change the current user's own password. Available to all authenticated users regardless of role.
+
+
+| **Auth** | **Roles** |
+|---|---|
+| Required | Any |
+
+
+**Request:**
+
+
+```json
+{
+  "current_password": "old_password",
+  "new_password": "new_secure_password"
+}
+```
+
+
+**Response (200):**
+
+
+```json
+{
+  "status": "ok"
+}
+```
+
+
+**Errors:**
+
+
+| Code | Condition |
+|---|---|
+| `400` | Missing current or new password, or new password too short (< 4 chars) |
+| `403` | Current password is incorrect |
+
+
+---
+
+
 ## Admin API
 
 
@@ -345,6 +389,54 @@ Change the admin's own password. Requires current password verification.
 |---|---|
 | `400` | Missing current or new password, or new password too short |
 | `403` | Current password is incorrect |
+
+
+---
+
+
+### PUT /api/admin/users/\<username\>/password 🔒
+
+
+Reset a user's password. Does not require the user's current password. Cannot be used to change the admin's own password — use `PUT /api/admin/password` for that.
+
+
+| **Auth** | **Roles** |
+|---|---|
+| Required | `admin` |
+
+
+**Request:**
+
+
+```json
+{
+  "new_password": "new_secure_password"
+}
+```
+
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `new_password` | string | Yes | Minimum 4 characters |
+
+
+**Response (200):**
+
+
+```json
+{
+  "status": "ok"
+}
+```
+
+
+**Errors:**
+
+
+| Code | Condition |
+|---|---|
+| `400` | Missing new password, password too short, or attempting to reset admin's own password |
+| `404` | User not found |
 
 
 ---
